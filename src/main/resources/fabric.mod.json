@@ -1,0 +1,44 @@
+{
+	"schemaVersion": 1,
+	"id": "celestiaaddons",
+	"version": "${version}",
+	"name": "CelestiaAddons",
+	"description": "This is a mod made for Celestia server.",
+	"authors": [
+		"2pb"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/celestiaaddons/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.celestiaaddons.CelestiaAddons"
+		],
+		"client": [
+			"com.celestiaaddons.CelestiaAddonsClient"
+		],
+		"fabric-datagen": [
+			"com.celestiaaddons.CelestiaAddonsDataGenerator"
+		]
+	},
+	"mixins": [
+		"celestiaaddons.mixins.json",
+		{
+			"config": "celestiaaddons.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.18.2",
+		"minecraft": "~1.21.10",
+		"java": ">=21",
+		"fabric-api": "*"
+	},
+	"suggests": {
+		"another-mod": "*"
+	}
+}
